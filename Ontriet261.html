@@ -38,18 +38,23 @@ nav a.on{background:var(--ink);color:var(--bg)}
 nav a .n{font-size:12px;background:var(--bad);color:#fff;border-radius:99px;padding:0 6px}
 nav.bot{display:none}
 #sync{font-size:13px;white-space:nowrap}
-@media(max-width:760px){nav.top{display:none}#sync{margin-left:auto}
- nav.bot{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:1.5px solid var(--ink);z-index:30;padding-bottom:env(safe-area-inset-bottom)}
- nav.bot a{flex-direction:column;gap:0;font-size:12px;padding:6px 2px;border-radius:0;justify-content:center}
+@media(max-width:760px){:root{--bot-h:calc(56px + env(safe-area-inset-bottom,0px))}
+ nav.top{display:none}#sync{margin-left:auto;font-size:12px}
+ nav.bot{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;left:0;right:0;height:var(--bot-h);background:var(--bg);border-top:1.5px solid var(--ink);z-index:30;padding-bottom:env(safe-area-inset-bottom,0px)}
+ nav.bot a{flex-direction:column;gap:2px;font-size:11.5px;padding:4px 2px;border-radius:0;justify-content:center;min-height:0}
  nav.bot a i{font-style:normal;font-size:18px;line-height:1}
- main{padding-bottom:90px}}
+ body.in-mode nav.bot{display:none!important}
+ body.in-mode header .wrap{min-height:48px}
+ body.in-mode header h1{font-size:17px}
+ main,.views{padding-top:14px;padding-bottom:calc(var(--bot-h) + 20px)}
+ body.in-mode main,body.in-mode .views{padding-top:12px;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}}
 </style>
 <header><div class="wrap"><h1>Ôn thi <b>Triết</b> SP1031 <small style='font-size:12px;font-weight:600;color:var(--ok)'>v2</small></h1>
 <nav class="top" id="ntop"></nav><span id="sync" class="muted"></span></div></header>
 <nav class="bot" id="nbot"></nav>
 
 <style>
-main{padding-top:18px;padding-bottom:40px}
+main,.views{padding-top:18px;padding-bottom:40px}
 .view{display:none}.view.on{display:block}
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border:1.5px solid var(--ink);border-radius:16px;overflow:hidden}
 .hero .big{background:var(--mint);color:var(--mintink);padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
@@ -77,7 +82,7 @@ h2.sec{font-size:24px;margin:28px 0 12px}
 .hist{display:grid;gap:6px}
 .hist div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:8px 0;font-size:15px}
 .credit{text-align:center;font-size:10px;color:var(--muted,#999);opacity:.7;margin:28px 0 4px;letter-spacing:.02em}
-@media(max-width:760px){.credit{padding-bottom:64px}}
+@media(max-width:760px){.credit{padding-bottom:8px}}
 .tip{border-left:6px solid var(--ok);background:var(--soft);padding:12px 14px;border-radius:0 12px 12px 0;margin-top:14px}
 </style>
 <main class="wrap">
@@ -102,6 +107,12 @@ h2.sec{font-size:24px;margin:28px 0 12px}
  <div class="hist" id="hhist"></div>
 <p class="credit">Được tạo bởi Nguyen Huan Thong</p>
  </section>
+<section class="view" id="v-practice"></section>
+<section class="view" id="v-cards"></section>
+<section class="view" id="v-wrong"></section>
+<section class="view" id="v-exam"></section>
+<section class="view" id="v-theory"></section>
+<p id="loading" class="muted" style="padding:40px 0">Đang tải ngân hàng câu hỏi…</p>
 </main>
 
 <style>
@@ -125,7 +136,7 @@ h2.sec{font-size:24px;margin:28px 0 12px}
 .fl{display:grid;gap:12px}
 .fl .lab{font-weight:700;font-size:14px;margin-bottom:6px}
 .count{position:sticky;bottom:0;background:var(--bg);border-top:1.5px solid var(--ink);padding:12px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap;z-index:5}
-@media(max-width:760px){.count{bottom:62px}}
+@media(max-width:760px){.count{bottom:var(--bot-h);padding:10px 0;gap:8px}.count button{min-height:40px;padding:0 12px;font-size:14px}.count .c{font-size:19px}}
 .count .c{font-family:"Space Grotesk";font-size:22px;font-weight:700}
 .warn{color:var(--bad);font-weight:600;font-size:14px}
 select,input[type=number]{border:1.5px solid var(--ink);border-radius:10px;min-height:44px;padding:0 10px;background:var(--bg);font-size:16px}
@@ -158,7 +169,18 @@ select,input[type=number]{border:1.5px solid var(--ink);border-radius:10px;min-h
 .exp b{display:block;margin-bottom:4px}
 .qfoot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:16px}
 .kbd{font-size:13px;color:var(--mute);margin-top:10px}
-@media(max-width:760px){.kbd{display:none}.stem{font-size:17px}.qcard{padding:16px}}
+@media(max-width:760px){.kbd{display:none}.stem{font-size:16.5px;margin-bottom:12px}.qcard{padding:14px}.opt{padding:10px 12px;min-height:46px;font-size:15px}body.in-mode .qhead{margin-bottom:8px}body.in-mode .qhead button{min-height:38px;padding:0 12px;font-size:14px}body.in-mode .prog{margin-bottom:10px}}
+@media(max-width:600px){
+ .prac-foot{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .prac-foot button{padding:0 10px;font-size:14px;min-height:44px}
+ .prac-foot #qnext{grid-column:1/-1;order:-1;min-height:48px;font-size:16px}
+ .cards-foot{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+ .cards-foot button{padding:0 6px;font-size:14px;min-height:46px}
+ .cards-foot #cno{order:1}.cards-foot #cflip{order:2}.cards-foot #cyes{order:3}
+ .cards-foot [data-bm]{order:4;grid-column:1/-1;min-height:40px}
+ .exam-foot{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .exam-foot button{padding:0 10px;font-size:14px;min-height:44px}
+ .exam-foot #eprev{order:1}.exam-foot #enext{order:2}.exam-foot #efl{order:3}.exam-foot [data-bm]{order:4}}
 .done{text-align:center;padding:30px 16px}
 .done .num{font-family:"Space Grotesk";font-size:64px;font-weight:700}
 </style>
@@ -173,11 +195,12 @@ select,input[type=number]{border:1.5px solid var(--ink);border-radius:10px;min-h
 .fopts{display:grid;gap:6px;margin-top:8px}
 .fopts div{padding:8px 10px;border:1px solid var(--line);border-radius:10px}
 .ans{font-family:"Space Grotesk";font-size:22px;font-weight:700;margin:6px 0 10px}
+@media(max-width:760px){.fc{min-height:220px}.face{padding:14px}.fopts div{padding:7px 10px;font-size:14.5px}.ans{font-size:19px}}
 </style>
 
 <style>
 .ex-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;position:sticky;top:61px;background:var(--bg);z-index:8;padding:8px 0;border-bottom:1px solid var(--line);margin-bottom:12px}
-@media(max-width:760px){.ex-top{top:61px}}
+@media(max-width:760px){.ex-top{top:49px;gap:6px;padding:6px 0}.ex-top button{min-height:38px;padding:0 10px;font-size:14px}.timer{font-size:19px;padding:2px 8px}}
 .timer{font-family:"Space Grotesk";font-size:26px;font-weight:700;padding:2px 12px;border-radius:10px;border:1.5px solid var(--ink)}
 .timer.low{background:var(--bad);color:#fff;border-color:var(--bad)}
 .ex-grid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;align-items:start}
@@ -226,14 +249,6 @@ dialog h3{font-size:22px;margin-bottom:8px}
 .tag-my{border-color:var(--ok);color:var(--ok)}
 .tag-rd{border-style:dashed;border-color:var(--ink)}
 </style>
-<div class="wrap">
-<section class="view" id="v-practice"></section>
-<section class="view" id="v-cards"></section>
-<section class="view" id="v-wrong"></section>
-<section class="view" id="v-exam"></section>
-<section class="view" id="v-theory"></section>
-<p id="loading" class="muted" style="padding:40px 0">Đang tải ngân hàng câu hỏi…</p>
-</div>
 <dialog id="dlg"><h3 id="dlgT"></h3><p id="dlgB"></p><div class="row" style="justify-content:flex-end"><button id="dlgN">Hủy</button><button class="pri" id="dlgY">Đồng ý</button></div></dialog>
 
 <script>
@@ -402,6 +417,7 @@ function bindSel(root,p,sel,onch){
 /* ---------- PRACTICE (shared engine for practice & wrong) ---------- */
 let PS={sel:defSel(),order:'rand',n:'all',run:null};
 function practiceSetup(){
+ syncMode();
  const v=$('#v-practice');
  const draw=(re)=>{if(re){v.innerHTML=`<div class="qhead"><h2 style="font-size:28px">Luyện tập</h2><span class="muted">Trả lời → xem ngay đáp án và giải thích</span></div><div class="setup">${selHTML('p',PS.sel)}
  <div class="box fl"><h3>3. Cách làm</h3><div><div class="lab">Thứ tự</div><div class="seg"><label><input type="radio" name="pord" value="rand" ${PS.order==='rand'?'checked':''}>Ngẫu nhiên</label><label><input type="radio" name="pord" value="seq" ${PS.order==='seq'?'checked':''}>Theo thứ tự mục</label></div></div>
@@ -421,16 +437,17 @@ function startRun(kind,list){
  drawQ(run);
 }
 function drawQ(run){
+ syncMode();
  const v=run.kind==='practice'?$('#v-practice'):$('#v-wrong');
  if(run.i>=run.list.length){
-  v.innerHTML=`<div class="qcard done"><div class="num">${run.ok}/${run.list.length}</div><p>câu trả lời đúng ngay lần đầu trong lượt này</p><p class="muted">Câu sai đã được thêm vào danh sách "Câu sai". Mỗi câu sai cần trả lời đúng 2 lần liên tiếp mới được gỡ.</p><div class="row" style="justify-content:center"><button class="pri" id="again">Lượt mới</button>${WR.size?`<button id="towr">Làm lại câu sai (${WR.size})</button>`:''}</div></div>`;
-  $('#again').onclick=()=>{run.kind==='practice'?(PS.run=null,practiceSetup()):wrongView()};const tw=$('#towr');if(tw)tw.onclick=()=>{location.hash='wrong';wrongView(true)};return}
+  v.innerHTML=`<div class="qcard done"><div class="num">${run.ok}/${run.list.length}</div><p>câu trả lời đúng ngay lần đầu trong lượt này</p><p class="muted">Câu sai đã được thêm vào danh sách "Câu sai". Mỗi câu sai cần trả lời đúng 2 lần liên tiếp mới được gỡ.</p><div class="row" style="justify-content:center"><button id="qhome">← Tổng quan</button><button class="pri" id="again">Lượt mới</button>${WR.size?`<button id="towr">Làm lại câu sai (${WR.size})</button>`:''}</div></div>`;
+  $('#qhome').onclick=()=>{if(run.kind==='practice')PS.run=null;else WS.run=null;location.hash='home'};$('#again').onclick=()=>{run.kind==='practice'?(PS.run=null,practiceSetup()):(WS.run=null,wrongView())};const tw=$('#towr');if(tw)tw.onclick=()=>{if(run.kind==='practice')PS.run=null;location.hash='wrong';wrongView(true)};return}
  const q=run.list[run.i],s=SECS[q.s],st=P.st[q.id];
  v.innerHTML=`<div class="qhead"><button id="qback">← ${run.kind==='practice'?'Chọn lại nội dung':'Danh sách ôn lại'}</button><span class="muted">Câu ${run.i+1}/${run.list.length} · đúng ${run.ok}</span></div>
  <div class="prog"><i style="width:${run.i/run.list.length*100}%"></i></div>
  <div class="qcard"><div class="qmeta">${lvTag(s.lv)}<span>${esc(s.t)}</span>${codeHTML(q)}${tagHTML(q)}${st?`<span>· đã làm ${st[0]} lần, đúng ${st[1]}</span>`:''}${WR.has(q.id)?`<span class="tg" style="border-color:var(--bad);color:var(--bad)">Đang sai · cần đúng ${Math.max(0,2-(st?st[2]:0))} lần nữa</span>`:''}</div>
  <p class="stem">${esc(q.q)}</p><div class="opts">${run.ord.map((oi,k)=>`<button class="opt" data-k="${k}"><span class="L">${L[k]}</span><span>${esc(q.o[oi])}</span></button>`).join('')}</div>
- <div id="qx"></div><div class="qfoot">${bmBtn(q.id)}<button id="qmast">${MA.has(q.id)?'✓ Đã thuộc':'Đánh dấu đã thuộc'}</button><button class="pri" id="qnext" disabled>Câu tiếp →</button></div>
+ <div id="qx"></div><div class="qfoot prac-foot">${bmBtn(q.id)}<button id="qmast">${MA.has(q.id)?'✓ Đã thuộc':'Đánh dấu đã thuộc'}</button><button class="pri" id="qnext" disabled>Câu tiếp →</button></div>
  <p class="kbd">Phím tắt: 1–4 hoặc A–D để chọn · Enter để sang câu tiếp · S để đánh dấu ôn lại</p></div>`;
  bindBM(v);
  $('#qback').onclick=()=>{run.kind==='practice'?(PS.run=null,practiceSetup()):(WS.run=null,wrongView())};
@@ -453,22 +470,24 @@ let CS={list:null,i:0,known:0};
 function cardsView(){
  const v=$('#v-cards');
  if(CS.list&&CS.i<CS.list.length)return drawCard();
+ CS.list=null;syncMode();
  v.innerHTML=`<div class="qhead"><h2 style="font-size:28px">Thẻ lật ghi nhớ</h2><span class="muted">Đọc câu hỏi, tự nhớ đáp án, chạm để lật thẻ</span></div><div class="setup">${selHTML('c',CS.sel||(CS.sel=defSel()))}<div class="count"><span class="c" id="cc"></span><span class="muted">thẻ phù hợp</span><span class="warn" id="cw"></span><button class="pri" id="cgo" style="margin-left:auto">Bắt đầu lật thẻ</button></div></div>`;
  const upd=(re)=>{if(re)return cardsView();const n=pool(CS.sel).length;$('#cc').textContent=n;$('#cw').textContent=emptySel(CS.sel)?'Hãy chọn ít nhất 1 mục.':!n?'Không có thẻ nào khớp bộ lọc.':'';$('#cgo').disabled=!n};
  bindSel(v,'c',CS.sel,upd);upd(false);$('#cgo').onclick=()=>startCards(pool(CS.sel));
 }
 function startCards(list){if(!list.length)return;CS.list=shuf(list);CS.i=0;CS.known=0;location.hash='cards';if(location.hash==='#cards')drawCard()}
 function drawCard(){
+ syncMode();
  const v=$('#v-cards');
- if(CS.i>=CS.list.length){v.innerHTML=`<div class="qcard done"><div class="num">${CS.known}/${CS.list.length}</div><p>thẻ bạn đánh dấu "Đã thuộc" trong lượt này</p><p class="muted">Thẻ "Chưa thuộc" đã vào danh sách Câu sai.</p><div class="row" style="justify-content:center"><button class="pri" id="cagain">Lượt mới</button></div></div>`;$('#cagain').onclick=()=>{CS.list=null;cardsView()};return}
+ if(CS.i>=CS.list.length){v.innerHTML=`<div class="qcard done"><div class="num">${CS.known}/${CS.list.length}</div><p>thẻ bạn đánh dấu "Đã thuộc" trong lượt này</p><p class="muted">Thẻ "Chưa thuộc" đã vào danh sách Câu sai.</p><div class="row" style="justify-content:center"><button id="chome">← Tổng quan</button><button class="pri" id="cagain">Lượt mới</button></div></div>`;$('#chome').onclick=()=>{CS.list=null;location.hash='home'};$('#cagain').onclick=()=>{CS.list=null;cardsView()};return}
  const q=CS.list[CS.i],s=SECS[q.s];
  v.innerHTML=`<div class="qhead"><button id="cback">← Chọn lại nội dung</button><span class="muted">Thẻ ${CS.i+1}/${CS.list.length} · đã thuộc ${CS.known}</span></div><div class="prog"><i style="width:${CS.i/CS.list.length*100}%"></i></div>
  <div class="flip"><div class="fc" id="fc" tabindex="0" role="button" aria-label="Lật thẻ"><div class="face"><div class="qmeta">${lvTag(s.lv)}<span>${esc(s.t)}</span>${tagHTML(q)}</div><p class="stem">${esc(q.q)}</p><div class="fopts">${q.o.map((o,k)=>`<div><b>${L[k]}.</b> ${esc(o)}</div>`).join('')}</div><span class="hint">Chạm để lật ↻</span></div>
  <div class="face back"><div class="qmeta" style="color:inherit">Đáp án</div><div class="ans">${L[q.a]}. ${esc(q.o[q.a])}</div><p>${esc(q.e)}</p><span class="hint">Chạm để lật lại ↻</span></div></div></div>
- <div class="qfoot">${bmBtn(q.id)}<button id="cno">✕ Chưa thuộc</button><button id="cflip">Lật thẻ</button><button class="mint" id="cyes">✓ Đã thuộc</button></div><p class="kbd">Phím tắt: Space lật thẻ · 1 chưa thuộc · 2 đã thuộc · S đánh dấu ôn lại</p>`;
+ <div class="qfoot cards-foot">${bmBtn(q.id)}<button id="cno">✕ Chưa thuộc</button><button id="cflip">Lật thẻ</button><button class="mint" id="cyes">✓ Đã thuộc</button></div><p class="kbd">Phím tắt: Space lật thẻ · 1 chưa thuộc · 2 đã thuộc · S đánh dấu ôn lại</p>`;
  bindBM(v);
  const fc=$('#fc');const flip=()=>fc.classList.toggle('on');fc.onclick=flip;$('#cflip').onclick=flip;
- const fit=()=>{const h=Math.max(...[...fc.querySelectorAll('.face')].map(f=>f.scrollHeight));fc.style.minHeight=Math.max(320,h)+'px'};fit();
+ const fit=()=>{const h=Math.max(...[...fc.querySelectorAll('.face')].map(f=>f.scrollHeight));fc.style.minHeight=Math.max(window.innerWidth<=760?220:320,h)+'px'};fit();
  $('#cback').onclick=()=>{CS.list=null;cardsView()};
  $('#cno').onclick=()=>{WR.add(q.id);MA.delete(q.id);const st=P.st[q.id]||[0,0,0];st[2]=0;P.st[q.id]=st;save();CS.i++;drawCard()};
  $('#cyes').onclick=()=>{MA.add(q.id);save();CS.known++;CS.i++;drawCard()};
@@ -480,6 +499,7 @@ function wrongView(start){
  const v=$('#v-wrong');WS.tab=WS.tab||'wrong';
  if(start){const l=D.qs.filter(q=>WR.has(q.id));if(l.length)return startRun('wrong',l)}
  if(WS.run&&WS.run.i<WS.run.list.length)return drawQ(WS.run);
+ WS.run=null;syncMode();
  const isW=WS.tab==='wrong';const nb=D.qs.filter(q=>BM.has(q.id)).length;
  const l=D.qs.filter(q=>isW?WR.has(q.id):BM.has(q.id));
  const groups=SECS.map((s,i)=>({s,qs:l.filter(q=>q.s===i)})).filter(g=>g.qs.length);
@@ -547,6 +567,7 @@ function examView(){
  if(ES.state!=='run'&&ES.state!=='res'&&saved&&!saved.doneAt){ES.ex=saved;ES.state='run'}
  if(ES.state==='run'&&ES.ex)return drawExam();
  if(ES.state==='res'&&ES.ex)return drawRes();
+ syncMode();
  v.innerHTML=`<div class="qhead"><h2 style="font-size:28px">Tạo đề thi thử</h2><span class="muted">Đề được rút ngẫu nhiên, không trùng câu, chia đúng theo nội dung bạn chọn</span></div><div class="setup">${selHTML('e',ES.sel)}
  <div class="box fl"><h3>3. Cấu hình đề</h3>
  <div><div class="lab">Số câu</div><div class="seg">${[15,20,30,40,50].map(n=>`<label><input type="radio" name="en" value="${n}" ${ES.n===n?'checked':''}>${n} câu</label>`).join('')}</div></div>
@@ -568,12 +589,13 @@ function examView(){
 }
 const fmt=ms=>{ms=Math.max(0,ms);const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 function drawExam(){
+ syncMode();
  const v=$('#v-exam'),ex=ES.ex;const q=BY[ex.qs[ex.i].id];if(!q){LS.del(EXK);ES.state='setup';ES.ex=null;return examView()}
  const ord=ex.qs[ex.i].ord,s=SECS[q.s],answered=ex.ans.filter(a=>a!==null).length;
  v.innerHTML=`<div class="ex-top"><div><b>Thi thử ${ex.qs.length} câu</b><div class="muted" style="font-size:13px">Đã làm ${answered}/${ex.qs.length}</div></div><button id="equit" style="min-height:40px">Hủy bài</button><span class="timer" id="tmr">${ex.lim?fmt(ex.lim-(Date.now()-ex.start)):fmt(Date.now()-ex.start)}</span><button class="pri" id="esub">Nộp bài</button></div>
  <div class="ex-grid"><div class="qcard"><div class="qmeta"><b style="color:var(--ink)">Câu ${ex.i+1}</b><span>· ${esc(s.t)}</span></div><p class="stem">${esc(q.q)}</p>
  <div class="opts">${ord.map((oi,k)=>`<button class="opt ${ex.ans[ex.i]===k?'sel':''}" data-k="${k}"><span class="L">${L[k]}</span><span>${esc(q.o[oi])}</span></button>`).join('')}</div>
- <div class="qfoot"><button id="eprev" ${ex.i?'':'disabled'}>← Câu trước</button><button id="efl">${ex.fl[ex.i]?'⚑ Bỏ cờ':'⚐ Gắn cờ xem lại'}</button>${bmBtn(ex.qs[ex.i].id)}<button class="pri" id="enext">${ex.i<ex.qs.length-1?'Câu sau →':'Xem lại & nộp'}</button></div>
+ <div class="qfoot exam-foot"><button id="eprev" ${ex.i?'':'disabled'}>← Câu trước</button><button id="efl">${ex.fl[ex.i]?'⚑ Bỏ cờ':'⚐ Gắn cờ xem lại'}</button>${bmBtn(ex.qs[ex.i].id)}<button class="pri" id="enext">${ex.i<ex.qs.length-1?'Câu sau →':'Xem lại & nộp'}</button></div>
  <p class="kbd">Phím tắt: 1–4 / A–D chọn · ← → chuyển câu · F gắn cờ trong bài · S đánh dấu ôn lại lâu dài</p></div>
  <div class="navg">${ex.qs.map((x,k)=>`<button class="${ex.ans[k]!==null?'a':''} ${k===ex.i?'cur':''} ${ex.fl[k]?'fl':''}" data-g="${k}">${k+1}</button>`).join('')}<div class="lg"><span>■ đã làm</span><span>● gắn cờ</span></div></div></div>`;
  v.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;ex.ans[ex.i]=ex.ans[ex.i]===k?null:k;LS.set(EXK,ex);drawExam()});
@@ -598,13 +620,14 @@ async function submit(auto){
  drawRes();window.scrollTo({top:0});
 }
 function drawRes(){
+ syncMode();
  const v=$('#v-exam'),ex=ES.ex,n=ex.qs.length;
  const res=ex.qs.map((x,k)=>{const q=BY[x.id];const a=ex.ans[k];return {q,x,a,ok:a!==null&&x.ord[a]===q.a,un:a===null}});
  const c=res.filter(r=>r.ok).length,sc=c/n*10;
  const bs=SECS.map((s,i)=>{const r=res.filter(z=>z.q.s===i);return {s,n:r.length,c:r.filter(z=>z.ok).length}}).filter(b=>b.n);
  const verdict=sc>=8?'Rất tốt – giữ phong độ!':sc>=6.5?'Khá – ôn lại các mục yếu bên dưới.':sc>=5?'Đạt – cần ôn thêm nhiều.':'Chưa đạt – hãy ôn lý thuyết rồi làm lại câu sai.';
  const f=ES.rf||'all';const list=res.map((r,k)=>({...r,k})).filter(r=>f==='all'||(f==='wrong'&&!r.ok)||(f==='un'&&r.un)||(f==='fl'&&ex.fl[r.k])||(f==='bm'&&BM.has(r.q.id)));
- v.innerHTML=`<div class="score"><div class="big"><div class="num">${sc.toFixed(2)}</div><div>điểm / 10 · đúng ${c}/${n} câu</div><p style="margin:10px 0 0;font-weight:600">${verdict}</p><p style="margin:6px 0 0;font-size:14px">Thời gian làm: ${fmt(ex.doneAt-ex.start)}</p></div>
+ v.innerHTML=`<div class="qhead"><button id="rback">← Cấu hình đề</button><button id="rhome">Tổng quan</button></div><div class="score"><div class="big"><div class="num">${sc.toFixed(2)}</div><div>điểm / 10 · đúng ${c}/${n} câu</div><p style="margin:10px 0 0;font-weight:600">${verdict}</p><p style="margin:6px 0 0;font-size:14px">Thời gian làm: ${fmt(ex.doneAt-ex.start)}</p></div>
  <div class="side"><b>Kết quả theo mục</b>${bs.map(b=>`<div class="br"><span>${lvTag(b.s.lv)}${esc(b.s.t)}</span><div class="bar"><i class="m" style="width:${b.c/b.n*100}%"></i></div><b style="text-align:right">${b.c}/${b.n}</b></div>`).join('')}</div></div>
  <div class="row" style="margin-bottom:16px"><button class="mint" id="rnew">Đề mới cùng cấu hình</button><button class="pri" id="rwr" ${c===n?'disabled':''}>Làm lại ${n-c} câu sai của đề này</button><button id="rset">Đổi cấu hình</button></div>
  <div class="seg" style="margin-bottom:12px">${[['all','Tất cả'],['wrong','Câu sai / bỏ trống'],['un','Bỏ trống'],['fl','Đã gắn cờ'],['bm','★ Đánh dấu ôn lại']].map(t=>`<label><input type="radio" name="rf" value="${t[0]}" ${f===t[0]?'checked':''}>${t[1]}</label>`).join('')}</div>
@@ -612,13 +635,15 @@ function drawRes(){
  v.querySelectorAll('input[name=rf]').forEach(x=>x.onchange=()=>{ES.rf=x.value;drawRes()});bindBM(v);
  $('#rnew').onclick=()=>{const e2=buildExam();if(!e2)return;ES.ex=e2;ES.state='run';LS.set(EXK,e2);drawExam();window.scrollTo({top:0})};
  $('#rwr').onclick=()=>startRun2(res.filter(r=>!r.ok).map(r=>r.q));
- $('#rset').onclick=()=>{ES.state='setup';ES.ex=null;examView()};
+ $('#rset').onclick=$('#rback').onclick=()=>{ES.state='setup';ES.ex=null;examView()};
+ $('#rhome').onclick=()=>{ES.state='setup';ES.ex=null;location.hash='home'};
 }
 function startRun2(list){location.hash='wrong';WS.run={kind:'wrong',list:shuf(list),i:0,ok:0,ans:null};WS.run.ord=optOrder(WS.run.list[0]);drawQ(WS.run)}
 
 /* ---------- THEORY ---------- */
 let TS={q:'',onlyDC:true};
 function theory(){
+ syncMode();
  const allErrs=SECS.flatMap(s=>(s.err||[]).map(e=>`<li><b>${esc(s.t)}:</b> ${esc(e)}</li>`)).join('');
  const drawList=()=>{
   const kw=TS.q.trim().toLowerCase();
@@ -641,23 +666,29 @@ function theory(){
   $('#th-list').querySelectorAll('[data-tsec]').forEach(b=>b.onclick=()=>{PS.sel=defSel();PS.sel.mode='sec';PS.sel.secs=new Set([+b.dataset.tsec]);location.hash='practice';startRun('practice',pool(PS.sel))});
   $('#th-list').querySelectorAll('[data-tcard]').forEach(b=>b.onclick=()=>{const s=defSel();s.mode='sec';s.secs=new Set([+b.dataset.tcard]);startCards(pool(s))});
  };
- $('#v-theory').innerHTML=`<div class="qhead"><h2 style="font-size:28px">Lý thuyết trọng tâm</h2><span class="muted">Bám sát 12 PDF & đề cương cuối kỳ (.txt + vở ghi)</span></div>
+ $('#v-theory').innerHTML=`<div class="qhead"><button id="thback">← Tổng quan</button><h2 style="font-size:24px;margin-right:auto">Lý thuyết trọng tâm</h2></div>
  <details class="th-warn"><summary>⚠ Tổng hợp đính chính lỗi đánh máy trong 12 PDF & file ghi chép (Triết.md)</summary><div class="in"><ul>${allErrs}</ul></div></details>
  <div class="th-tools"><input type="search" id="thq" placeholder="Tìm nhanh khái niệm, từ khóa (vd: AI, vật hoạt luận, cái đặc thù, CMXH…)" value="${esc(TS.q)}"><label class="ck" style="padding:0 6px"><input type="checkbox" id="thdc" ${TS.onlyDC?'checked':''}><span>Chỉ hiện mục nằm trong Đề cương cuối kỳ (.txt)</span></label></div>
  <div id="th-list"></div>`;
  $('#thq').oninput=e=>{TS.q=e.target.value;drawList()};
  $('#thdc').onchange=e=>{TS.onlyDC=e.target.checked;drawList()};
+ $('#thback').onclick=()=>{location.hash='home'};
  drawList();
 }
 
 /* ---------- ROUTER ---------- */
 function bindGo(root){root.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.go;if(b.dataset.go==='wrong'&&WR.size)wrongView(true)})}
+function syncMode(){
+ let r=(location.hash||'#home').slice(1);if(!NAV.some(n=>n[0]===r))r='home';
+ const act=(r==='practice'&&!!PS.run)||(r==='cards'&&!!CS.list)||(r==='wrong'&&!!WS.run)||(r==='exam'&&(ES.state==='run'||ES.state==='res'))||r==='theory';
+ document.body.classList.toggle('in-mode',act);
+}
 function route(){
  if(!D)return;let r=(location.hash||'#home').slice(1);if(!NAV.some(n=>n[0]===r))r='home';
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+r));
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===r));
- if(r==='home')home();else if(r==='practice'){PS.run&&PS.run.i<PS.run.list.length?drawQ(PS.run):practiceSetup()}else if(r==='cards')cardsView();else if(r==='wrong')wrongView();else if(r==='exam')examView();else if(r==='theory')theory();
- updBadges();
+ if(r==='home'){syncMode();home()}else if(r==='practice'){PS.run&&PS.run.i<PS.run.list.length?drawQ(PS.run):(PS.run=null,practiceSetup())}else if(r==='cards')cardsView();else if(r==='wrong')wrongView();else if(r==='exam')examView();else if(r==='theory')theory();
+ syncMode();updBadges();
 }
 window.addEventListener('hashchange',()=>{route();window.scrollTo({top:0})});
 bindGo(document);
